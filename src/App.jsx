@@ -9,6 +9,8 @@ import ProtectedRoute from './components/ProtectedRoute';
 import AddPlaceForm from './components/AddPlaceForm';
 import AddImagesForm from './components/AddImagesForm';
 import PropertyDetails from './components/PropertyDetails';
+import UserPlaces from './components/UserPlaces';
+import EditPlaceForm from './components/EditPlaceForm';
 
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -39,7 +41,8 @@ function App() {
            <Route path="/add-place" element={<AddPlaceForm />} />
           <Route path="/add-images/:placeId" element={<AddImagesForm />} />
           <Route path="/property/:id" element={<PropertyDetails />} />
-          
+          <Route path="/my-places" element={<UserPlaces />} />
+          <Route path="/edit-place/:id" element={<EditPlaceForm />} />
         </Route>
       </Routes>
     </BrowserRouter>

@@ -32,6 +32,8 @@ const PropertyDetails = () => {
             Authorization: `Bearer ${token}`
           }
         });
+
+        console.log('Fetched property:', response.data);
         setProperty(response.data);
         setLoading(false);
       } catch (err) {
@@ -185,6 +187,11 @@ const validCoords = isValidLatLng(coordinates[0], coordinates[1]);
                 <span className="value">{property.mobile}</span>
               </div>
             </div>
+
+
+            
+
+
           </div>
         </div>
 

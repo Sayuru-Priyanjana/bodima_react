@@ -38,6 +38,11 @@ const PropertyCard = ({ property }) => {
         <div className="property-location">
           <FiMapPin className="icon" />
           <span>{property.address}</span>
+          {property.distanceFromCenter !== undefined && (
+            <span className="property-distance">
+              &nbsp;| {property.distanceFromCenter.toFixed(2)} km from center
+            </span>
+          )}
         </div>
         <p className="property-description">
           {property.description.length > 100 

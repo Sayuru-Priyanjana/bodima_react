@@ -119,6 +119,7 @@ const Dashboard = ({ userType, onLogout }) => {
         { headers: { Authorization: `Bearer ${token}` } }
       );
       setPlaces(response.data);
+      console.log('Fetched places:', response.data);
       setLoading(false);
     } catch (err) {
       setError(err.message);
@@ -213,15 +214,20 @@ const Dashboard = ({ userType, onLogout }) => {
               </p>
             </Link>
             
-            <div className="feature-card">
-              <div className="feature-icon">
-                <FiSettings className="icon" />
-              </div>
-              <h3>Manage Account</h3>
-              <p>
-                Update your profile, preferences, and account settings.
-              </p>
+           
+              <div className="feature-card">
+                <Link to="/my-places" className="feature-card" style={{ textDecoration: 'none', color: 'inherit' }}>
+                    <div className="feature-icon">
+                      <FiSettings className="icon" />
+                    </div>
+                      <h3>My Properties</h3>
+                      <p>
+                    Update your properties, preferences, and account settings.
+                      </p>
+                </Link>
             </div>
+
+              
             
             <div className="feature-card">
               <div className="feature-icon">

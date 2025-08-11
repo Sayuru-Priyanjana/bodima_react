@@ -1,6 +1,32 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { MapContainer, TileLayer, Marker, Popup, useMapEvents } from 'react-leaflet';
+import L from 'leaflet';
+import 'leaflet/dist/leaflet.css';
 import './AddPlaceForm.css';
+
+// Fix for default marker icons
+delete L.Icon.Default.prototype._getIconUrl;
+L.Icon.Default.mergeOptions({
+  iconRetinaUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon-2x.png',
+  iconUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon.png',
+  shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-shadow.png',
+});
+
+// Custom component to handle map clicks
+const LocationMarker = ({ position, setPosition }) => {
+  useMapEvents({
+    click(e) {
+      setPosition(e.latlng);
+    },
+  });
+
+  return position ? (
+    <Marker position={position}>
+      <Popup>Selected Location</Popup>
+    </Marker>
+  ) : null;
+};
 
 const AddPlaceForm = () => {
   const navigate = useNavigate();
@@ -15,6 +41,10 @@ const AddPlaceForm = () => {
     furniture_availability: true,
     mobile: '',
   });
+  
+  const [mapCenter, setMapCenter] = useState([6.9271, 79.8612]); // Default center (Colombo)
+  const [selectedPosition, setSelectedPosition] = useState(null);
+  
   const user = JSON.parse(localStorage.getItem('bodima_user'));
 
   const handleChange = (e) => {
@@ -25,10 +55,21 @@ const AddPlaceForm = () => {
     }));
   };
 
+  const handlePositionSelect = (position) => {
+    setSelectedPosition(position);
+    setFormData(prev => ({
+      ...prev,
+      location: `${position.lat},${position.lng}`
+    }));
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     
-   
+    if (!selectedPosition) {
+      alert('Please select a location on the map');
+      return;
+    }
     
     console.log(user)
     const token = localStorage.getItem('token');
@@ -95,30 +136,6 @@ const AddPlaceForm = () => {
           />
         </div>
 
-        <div className="form-row">
-          <div className="form-group">
-            <label>Latitude*</label>
-            <input
-              type="number"
-              step="any"
-              name="latitude"
-              value={formData.latitude}
-              onChange={handleChange}
-              required
-            />
-          </div>
-          <div className="form-group">
-            <label>Longitude*</label>
-            <input
-              type="number"
-              step="any"
-              name="longitude"
-              value={formData.longitude}
-              onChange={handleChange}
-              required
-            />
-          </div>
-        </div>
 
         <div className="form-group">
           <label>Address*</label>
@@ -201,6 +218,34 @@ const AddPlaceForm = () => {
             required
           />
         </div>
+
+                <div className="form-group">
+          <label>Select Location*</label>
+          <div className="map-container">
+            <MapContainer 
+              center={mapCenter} 
+              zoom={13} 
+              style={{ height: '400px', width: '100%' }}
+            >
+              <TileLayer
+                url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+              />
+              <LocationMarker 
+                position={selectedPosition} 
+                setPosition={handlePositionSelect} 
+              />
+            </MapContainer>
+          </div>
+          {selectedPosition ? (
+            <p className="location-info">
+              Selected: {selectedPosition.lat.toFixed(6)}, {selectedPosition.lng.toFixed(6)}
+            </p>
+          ) : (
+            <p className="location-hint">Click on the map to select a location</p>
+          )}
+        </div>
+
 
         <button type="submit" className="submit-btn">Submit Property</button>
       </form>
