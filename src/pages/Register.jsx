@@ -1,12 +1,11 @@
-// src/components/Register.jsx
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { FiEye, FiEyeOff, FiLock, FiMail, FiPhone, FiUser } from 'react-icons/fi';
 import { FcGoogle } from 'react-icons/fc';
-import './Auth.css';
-import api from '../api/api'
+import api from '../api/api';
+import styles from './styles/Register.module.css';
 
-const Register = ({onLogin, onRegister }) => {
+const Register = ({ onLogin }) => {
   const [formData, setFormData] = useState({
     email: '',
     password: '',
@@ -35,12 +34,9 @@ const Register = ({onLogin, onRegister }) => {
       const response = await api.post('/auth/register', {
         username: formData.email,
         password: formData.password,
-        isUser:formData.is_user,
-        mobile:formData.mobile
-        
+        isUser: formData.is_user,
+        mobile: formData.mobile
       });
-      console.log('Register response:', response.data);
-
       
       if (response.data && response.data.token && response.data.user) {
         localStorage.setItem('token', response.data.token);
@@ -49,14 +45,13 @@ const Register = ({onLogin, onRegister }) => {
         
         navigate('/dashboard');
       } else {
-        setError('Login failed. No token received.');
+        setError('Registration failed. No token received.');
       }
     } catch (err) {
-      setError(err.response?.data?.message || 'Register failed');
+      setError(err.response?.data?.message || 'Registration failed. Please try again.');
     } finally {
       setLoading(false);
     }
-  
   };
   
   const handleGoogleRegister = () => {
@@ -64,28 +59,28 @@ const Register = ({onLogin, onRegister }) => {
   };
 
   return (
-    <div className="register-container">
-      <div className="register-card">
-        <div className="register-content">
-          <div className="register-header">
-            <div className="register-icon">
-              <FiUser className="icon" />
+    <div className={styles.authContainer}>
+      <div className={styles.authCard}>
+        <div className={styles.authContent}>
+          <div className={styles.authHeader}>
+            <div className={styles.authIcon}>
+              <FiUser className={styles.icon} />
             </div>
-            <h1>Create an Account</h1>
-            <p>Join Bodima to find or list dorms</p>
+            <h1 className={styles.authTitle}>Create an Account</h1>
+            <p className={styles.authSubtitle}>Join Bodima to find or list dorms</p>
           </div>
           
           {error && (
-            <div className="error-message">
+            <div className={styles.errorMessage}>
               <span>{error}</span>
             </div>
           )}
           
-          <form onSubmit={handleSubmit} className="register-form">
-            <div className="form-group">
-              <label>Email *</label>
-              <div className="input-group">
-                <div className="input-icon">
+          <form onSubmit={handleSubmit} className={styles.authForm}>
+            <div className={styles.formGroup}>
+              <label className={styles.label}>Email *</label>
+              <div className={styles.inputGroup}>
+                <div className={styles.inputIcon}>
                   <FiMail />
                 </div>
                 <input
@@ -94,15 +89,16 @@ const Register = ({onLogin, onRegister }) => {
                   value={formData.email}
                   onChange={handleChange}
                   placeholder="your@email.com"
+                  className={styles.input}
                   required
                 />
               </div>
             </div>
             
-            <div className="form-group">
-              <label>Password *</label>
-              <div className="input-group">
-                <div className="input-icon">
+            <div className={styles.formGroup}>
+              <label className={styles.label}>Password *</label>
+              <div className={styles.inputGroup}>
+                <div className={styles.inputIcon}>
                   <FiLock />
                 </div>
                 <input
@@ -111,22 +107,23 @@ const Register = ({onLogin, onRegister }) => {
                   value={formData.password}
                   onChange={handleChange}
                   placeholder="••••••••"
+                  className={styles.input}
                   required
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="password-toggle"
+                  className={styles.passwordToggle}
                 >
                   {showPassword ? <FiEyeOff /> : <FiEye />}
                 </button>
               </div>
             </div>
             
-            <div className="form-group">
-              <label>Mobile (optional)</label>
-              <div className="input-group">
-                <div className="input-icon">
+            <div className={styles.formGroup}>
+              <label className={styles.label}>Mobile (optional)</label>
+              <div className={styles.inputGroup}>
+                <div className={styles.inputIcon}>
                   <FiPhone />
                 </div>
                 <input
@@ -135,24 +132,25 @@ const Register = ({onLogin, onRegister }) => {
                   value={formData.mobile}
                   onChange={handleChange}
                   placeholder="+94 123 456 789"
+                  className={styles.input}
                 />
               </div>
             </div>
             
-            <div className="form-group">
-              <label>Register as</label>
-              <div className="user-type-buttons">
+            <div className={styles.formGroup}>
+              <label className={styles.label}>Register as</label>
+              <div className={styles.userTypeButtons}>
                 <button
                   type="button"
                   onClick={() => handleUserTypeChange(true)}
-                  className={`user-type-button ${formData.is_user ? 'active' : ''}`}
+                  className={`${styles.userTypeButton} ${formData.is_user ? styles.active : ''}`}
                 >
                   Student
                 </button>
                 <button
                   type="button"
                   onClick={() => handleUserTypeChange(false)}
-                  className={`user-type-button ${!formData.is_user ? 'active' : ''}`}
+                  className={`${styles.userTypeButton} ${!formData.is_user ? styles.active : ''}`}
                 >
                   Dorm Owner
                 </button>
@@ -162,11 +160,11 @@ const Register = ({onLogin, onRegister }) => {
             <button
               type="submit"
               disabled={loading}
-              className={`register-button ${loading ? 'loading' : ''}`}
+              className={`${styles.authButton} ${loading ? styles.loading : ''}`}
             >
               {loading ? (
-                <span className="button-loader">
-                  <span className="spinner"></span>
+                <span className={styles.buttonLoader}>
+                  <span className={styles.spinner}></span>
                   Creating account...
                 </span>
               ) : (
@@ -175,26 +173,27 @@ const Register = ({onLogin, onRegister }) => {
             </button>
           </form>
           
-          <div className="social-register">
+          <div className={styles.divider}>
+            <span>or</span>
+          </div>
+          
+          <div className={styles.socialAuth}>
             <button
               onClick={handleGoogleRegister}
-              className="google-button"
+              className={styles.googleButton}
             >
-              <FcGoogle className="google-icon" />
-              Sign up with Google
+              <FcGoogle className={styles.googleIcon} />
+              <span>Sign up with Google</span>
             </button>
           </div>
           
-          <div className="login-link">
+          <div className={styles.authFooter}>
             <p>
               Already have an account?{' '}
-              <Link to="/login">Sign in</Link>
+              <Link to="/login" className={styles.authLink}>Sign in</Link>
             </p>
+            <p className={styles.copyright}>© {new Date().getFullYear()} Bodima. All rights reserved.</p>
           </div>
-        </div>
-        
-        <div className="register-footer">
-          <p>© {new Date().getFullYear()} Bodima. All rights reserved.</p>
         </div>
       </div>
     </div>
@@ -202,8 +201,3 @@ const Register = ({onLogin, onRegister }) => {
 };
 
 export default Register;
-
-
-
-
-

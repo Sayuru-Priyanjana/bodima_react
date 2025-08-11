@@ -1,16 +1,17 @@
 // src/App.jsx
 import React, { useState } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate, BrowserRouter } from 'react-router-dom';
-import Login from './components/Login';
-import Register from './components/Register';
-import Dashboard from './components/Dashboard';
+import Login from './pages/Login';
+import Register from './pages/Register';
+import Dashboard from './pages/Dashboard';
+
 import './App.css';
 import ProtectedRoute from './components/ProtectedRoute';
-import AddPlaceForm from './components/AddPlaceForm';
-import AddImagesForm from './components/AddImagesForm';
-import PropertyDetails from './components/PropertyDetails';
-import UserPlaces from './components/UserPlaces';
-import EditPlaceForm from './components/EditPlaceForm';
+import AddPlaceForm from './pages/AddPlaceForm';
+import AddImagesForm from './pages/AddImagesForm';
+import PropertyDetails from './pages/PropertyDetails';
+import UserPlaces from './pages/UserPlaces';
+import EditPlaceForm from './pages/EditPlaceForm';
 
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);

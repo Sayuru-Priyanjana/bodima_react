@@ -1,0 +1,174 @@
+/* Footer */
+.dashboardFooter {
+  background: var(--darker);
+  padding: 3rem 2rem 0;
+  border-top: 1px solid rgba(148, 163, 184, 0.1);
+  margin-top: 3rem;
+}
+
+.footerContent {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 3rem;
+  padding-bottom: 2rem;
+}
+
+.footerSection {
+  display: flex;
+  flex-direction: column;
+}
+
+.footerDescription {
+  margin: 1rem 0;
+  color: var(--gray);
+  line-height: 1.7;
+}
+
+.socialLinks {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.socialIcon {
+  font-size: 1.5rem;
+  color: var(--gray);
+  transition: var(--transition);
+}
+
+.socialIcon:hover {
+  color: var(--primary);
+  transform: translateY(-3px);
+}
+
+.footerHeading {
+  font-size: 1.25rem;
+  margin-bottom: 1.5rem;
+  position: relative;
+  padding-bottom: 0.75rem;
+}
+
+.footerHeading::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 40px;
+  height: 3px;
+  background: var(--primary);
+  border-radius: 3px;
+}
+
+.footerLinks li {
+  list-style: none;
+  margin-bottom: 0.75rem;
+}
+
+.footerLinks a {
+  color: var(--gray);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  transition: var(--transition);
+  padding: 0.25rem 0;
+}
+
+.footerLinks a:hover {
+  color: var(--primary);
+  transform: translateX(5px);
+}
+
+.linkIcon {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.contactInfo li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  color: var(--gray);
+}
+
+.contactIcon {
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.newsletter {
+  margin-top: 1.5rem;
+}
+
+.newsletter h4 {
+  margin-bottom: 0.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.newsletterForm {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.newsletterInput {
+  flex: 1;
+  padding: 0.75rem;
+  background: rgba(30, 41, 59, 0.5);
+  border: 1px solid rgba(148, 163, 184, 0.1);
+  border-radius: 6px;
+  color: var(--light);
+}
+
+.newsletterInput::placeholder {
+  color: var(--gray);
+}
+
+.newsletterButton {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 0 1.25rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.newsletterButton:hover {
+  background: var(--primary-dark);
+}
+
+.footerBottom {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 1.5rem 0;
+  border-top: 1px solid rgba(148, 163, 184, 0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  color: var(--gray);
+  font-size: 0.9rem;
+}
+
+.legalLinks {
+  display: flex;
+  gap: 1rem;
+}
+
+.legalLinks a {
+  color: var(--gray);
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.legalLinks a:hover {
+  color: var(--primary);
+}
